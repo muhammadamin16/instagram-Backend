@@ -42,3 +42,7 @@ Jonli Meta/Claude va to‘lov servislari frontendan bevosita chaqirilmaydi. Bu r
 
 - Demo: bir terminalda `VITE_ENABLE_DEMO_ADMIN=true npm run dev -- --strictPort`, ikkinchisida `npm test`. Test navigatsiya, himoyalangan route, validatsiya, katalog, buyurtma, Inbox, workflow, til, tema va mobil overflow’ni tekshiradi.
 - API adapter: alohida terminalda `VITE_API_BASE_URL=/ npm run dev -- --port 3001 --strictPort --bypass-lock`, keyin `npm run test:live`. Playwright HTTP javoblarini mock qiladi va Authorization, real API shaklidagi ma’lumotlar, DM idempotency headeri, qoidalarni saqlash va token persist qilinmasligini tekshiradi.
+
+## Vercel
+
+Vercel’dagi **Root Directory** qiymatini repo ildizida qoldiring. Repo ildizidagi `vercel.json` Vite buildni `bizflow/` ichida bajaradi, `bizflow/dist` ni e’lon qiladi va dashboard kabi React Router sahifalari uchun fallback qo‘shadi. Frontend demo rejimi uchun environment variable kerak emas. Jonli rejim uchun `VITE_API_BASE_URL` ni alohida backend URL’iga sozlang. Express backend alohida servisda ishlaydi.
