@@ -2,7 +2,7 @@ import type { Db, Document } from 'mongodb';
 
 export const collections = [
   'users', 'instagram_accounts', 'conversations', 'messages', 'comments', 'products',
-  'ai_settings', 'ai_usage', 'automation_rules', 'webhook_events', 'error_logs', 'ai_budgets', 'oauth_states'
+  'ai_settings', 'ai_usage', 'automation_rules', 'webhook_events', 'error_logs', 'ai_budgets', 'oauth_states', 'telegram_registrations', 'whatsapp_connections'
 ] as const;
 type CollectionName = typeof collections[number];
 // MongoDB natural keys are strings across the application.
@@ -17,6 +17,9 @@ export async function prepare(db: Db) {
   }
   await Promise.all([
     table(db, 'users').createIndex({ email: 1 }, { unique: true }),
+    table(db, 'users').createIndex({ phone: 1 }, { unique: true, partialFilterExpression: { phone: { $type: 'string' } } }),
+    table(db, 'telegram_registrations').createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }),
+    table(db, 'telegram_registrations').createIndex({ telegramUserId: 1, startedAt: -1 }),
     table(db, 'instagram_accounts').createIndex({ owner: 1 }),
     table(db, 'conversations').createIndex({ account: 1, updatedAt: -1 }),
     table(db, 'messages').createIndex({ conversation: 1, createdAt: -1 }),

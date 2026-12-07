@@ -66,7 +66,7 @@ export function Team() {
         }
       />
       <p className="notice">
-        Jamoa va huquqlar sozlamasi demo. Backend ruxsatni ushbu tanlovlar
+        Jamoa sozlamalari brauzerda saqlanadi. Backend ruxsatni ushbu tanlovlar
         asosida bermaydi.
       </p>
       {live ? (

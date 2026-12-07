@@ -1,3 +1,4 @@
+import { WhatsAppConnection } from './WhatsAppConnection'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { UsersRound as Facebook, Camera as Instagram } from 'lucide-react'
@@ -20,7 +21,6 @@ import { useAccounts } from './AccountSelect'
 const integrationNames = [
   'Instagram',
   'Telegram',
-  'WhatsApp',
   'Facebook',
   'Website',
   'OpenAI',
@@ -29,7 +29,7 @@ const integrationNames = [
   'Click',
   'Payme',
 ]
-export function Integrations() {
+export function Integrations({ platform = false }) {
   const state = useAccounts()
   const [remove, setRemove] = useState(null),
     [busy, setBusy] = useState(false),
@@ -104,94 +104,112 @@ export function Integrations() {
         <Skeleton />
       ) : (
         <div className="feature-grid integration-grid">
-          {integrationNames.map((name) => {
-            const Icon = platformIcons[name]
-            const ig = name === 'Instagram'
-            const rows = ig ? state.accounts : []
-            return (
-              <Card
-                key={name}
-                title={name}
-                subtitle={
-                  ig
-                    ? 'Rasmiy Meta Instagram Login'
-                    : name === 'Claude'
-                      ? 'Backend orqali Instagram javoblari'
-                      : 'Ulanish hali mavjud emas'
-                }
-                action={
-                  <span className="metric-icon purple">
-                    <Icon size={21} />
-                  </span>
-                }
-              >
-                <Badge
-                  tone={
-                    rows.some((a) => a.connected)
-                      ? 'green'
-                      : ig
-                        ? 'amber'
-                        : 'neutral'
+          <WhatsAppConnection />
+          {(platform ? ['Instagram', 'Telegram'] : integrationNames).map(
+            (name) => {
+              const Icon = platformIcons[name]
+              const ig = name === 'Instagram'
+              const rows = ig ? state.accounts : []
+              return (
+                <Card
+                  key={name}
+                  title={name}
+                  subtitle={
+                    ig
+                      ? 'Rasmiy Meta Instagram Login'
+                      : name === 'Telegram'
+                        ? 'Ro‘yxatdan o‘tishda telefonni tasdiqlash'
+                        : name === 'Claude'
+                          ? 'Backend orqali Instagram javoblari'
+                          : 'Ulanish hali mavjud emas'
+                  }
+                  action={
+                    <span className="metric-icon purple">
+                      <Icon size={21} />
+                    </span>
                   }
                 >
-                  {rows.some((a) => a.connected)
-                    ? 'Ulangan'
-                    : ig
-                      ? 'Ulanmagan'
-                      : name === 'Claude'
-                        ? 'Backend sozlamasi'
-                        : 'Coming Soon'}
-                </Badge>
-                {rows.map((a) => (
-                  <div className="integration-account" key={a._id}>
-                    <Avatar name={a.username ?? 'I'} />
-                    <span>
-                      <strong>@{a.username ?? a._id}</strong>
-                      <small>
-                        {a.connected ? 'Ulangan' : 'Uzilgan'} · Token:{' '}
-                        {date(a.expiresAt)}
-                      </small>
-                    </span>
-                    {a.connected && (
-                      <div>
+                  <Badge
+                    tone={
+                      rows.some((a) => a.connected)
+                        ? 'green'
+                        : ig
+                          ? 'amber'
+                          : 'neutral'
+                    }
+                  >
+                    {rows.some((a) => a.connected)
+                      ? 'Ulangan'
+                      : ig
+                        ? 'Ulanmagan'
+                        : name === 'Telegram'
+                          ? 'Tasdiqlash boti'
+                          : name === 'Claude'
+                            ? 'Backend sozlamasi'
+                            : 'Coming Soon'}
+                  </Badge>
+                  {rows.map((a) => (
+                    <div className="integration-account" key={a._id}>
+                      <Avatar name={a.username ?? 'I'} />
+                      <span>
+                        <strong>@{a.username ?? a._id}</strong>
+                        <small>
+                          {a.connected ? 'Ulangan' : 'Uzilgan'} · Token:{' '}
+                          {date(a.expiresAt)}
+                        </small>
+                      </span>
+                      {a.connected && (
+                        <div>
+                          <Button
+                            disabled={busy}
+                            onClick={() => change('refresh', a._id)}
+                          >
+                            Yangilash
+                          </Button>
+                          <Button disabled={busy} onClick={() => setRemove(a)}>
+                            Uzish
+                          </Button>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                  <div className="form-actions">
+                    {ig ? (
+                      <>
                         <Button
-                          disabled={busy}
-                          onClick={() => change('refresh', a._id)}
+                          kind="primary"
+                          disabled={!live || busy}
+                          onClick={() => change('connect')}
                         >
-                          Yangilash
+                          {rows.length ? 'Qayta ulash / Qo‘shish' : 'Ulash'}
                         </Button>
-                        <Button disabled={busy} onClick={() => setRemove(a)}>
-                          Uzish
-                        </Button>
-                      </div>
+                        <Link
+                          className="button secondary"
+                          to="/app/automations"
+                        >
+                          Sozlamalar
+                        </Link>
+                      </>
+                    ) : name === 'Telegram' ? (
+                      platform ? (
+                        <Link className="button secondary" to="/admin/bot">
+                          Bot sozlamalari
+                        </Link>
+                      ) : (
+                        <p>Bot yangi akkauntni tasdiqlash vaqtida ochiladi.</p>
+                      )
+                    ) : name === 'Claude' ? (
+                      <Link className="button secondary" to="/app/knowledge">
+                        AI sozlamalari
+                      </Link>
+                    ) : (
+                      <span className="badge neutral">Hali mavjud emas</span>
                     )}
                   </div>
-                ))}
-                <div className="form-actions">
-                  {ig ? (
-                    <>
-                      <Button
-                        kind="primary"
-                        disabled={!live || busy}
-                        onClick={() => change('connect')}
-                      >
-                        {rows.length ? 'Qayta ulash / Qo‘shish' : 'Ulash'}
-                      </Button>
-                      <Link className="button secondary" to="/app/automations">
-                        Sozlamalar
-                      </Link>
-                    </>
-                  ) : name === 'Claude' ? (
-                    <Link className="button secondary" to="/app/knowledge">
-                      AI sozlamalari
-                    </Link>
-                  ) : (
-                    <Button disabled>Ulash</Button>
-                  )}
-                </div>
-              </Card>
-            )
-          })}
+                </Card>
+              )
+            },
+          )}
         </div>
       )}
       {remove && (

@@ -21,7 +21,7 @@ export function Billing() {
     <>
       <Heading
         title="Tariflar va to‘lovlar"
-        description="Demo tarif va limitlar. To‘lov provayderi ulanmagan."
+        description="Tariflar va limitlar. To‘lov provayderi ulanmagan."
         actions={
           <select
             aria-label="To‘lov davri"
@@ -34,7 +34,7 @@ export function Billing() {
         }
       />
       <div className="metric-grid">
-        <Metric label="Joriy demo tarif" value={plan} icon={CreditCard} />
+        <Metric label="Tanlangan tarif" value={plan} icon={CreditCard} />
         <Metric
           label="AI limiti"
           value={
@@ -59,7 +59,7 @@ export function Billing() {
             {name === plan
               ? 'Joriy tarif'
               : interval === 'annual'
-                ? 'Yillik demo tarif'
+                ? 'Yillik tarif'
                 : 'Tarifni tanlash'}
           </Button>
         )}
@@ -69,12 +69,12 @@ export function Billing() {
       </Card>
       {pending && (
         <Confirm
-          title={pending + ' demo tarifini tanlash'}
+          title={pending + ' tarifini tanlash'}
           onCancel={() => setPending(null)}
           onConfirm={() => {
             changePlan(pending)
             setPending(null)
-            toast('Demo tarif yangilandi')
+            toast('Tarif tanlovi saqlandi')
           }}
         />
       )}

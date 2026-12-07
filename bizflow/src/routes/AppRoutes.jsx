@@ -77,7 +77,13 @@ const Announcements = page(
   () => import('../pages/admin/Announcements'),
   'Announcements',
 )
+const AdminUsers = page(() => import('../pages/admin/AdminUsers'), 'AdminUsers')
+function AdminIntegrations() {
+  return <Integrations platform />
+}
 const adminScreens = {
+  users: AdminUsers,
+  integrations: AdminIntegrations,
   dashboard: AdminDashboard,
   businesses: AdminBusinesses,
   limits: AdminLimits,

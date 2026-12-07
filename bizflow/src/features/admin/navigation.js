@@ -22,7 +22,7 @@ export const adminTitles = [
   'Support tickets',
   'Platforma loglari',
   'AI limitlari',
-  'Integratsiya xatolari',
+  'Integratsiyalar',
   'Tizim bildirishnomalari',
   'Bot',
 ]

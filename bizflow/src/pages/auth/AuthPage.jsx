@@ -1,3 +1,4 @@
+import { TelegramVerification } from './TelegramVerification'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -19,7 +20,17 @@ import { authService, live } from '../../services/api'
 const email = z.email('Email manzilini tekshiring')
 const password = z.string().min(12, 'Kamida 12 belgi').max(128)
 const schemaByMode = {
-  login: z.object({ email, password, remember: z.boolean().optional() }),
+  login: z.object({
+    email: live
+      ? z
+          .string()
+          .trim()
+          .min(1, 'Email yoki telefon raqamini kiriting')
+          .max(254)
+      : email,
+    password,
+    remember: z.boolean().optional(),
+  }),
   register: z
     .object({
       name: z.string().trim().min(2, 'Ismingizni kiriting'),
@@ -44,6 +55,7 @@ const schemaByMode = {
 }
 export function AuthPage({ mode = 'login' }) {
   const { t } = useTranslation()
+  const [pending, setPending] = useState(null)
   const [show, setShow] = useState(false),
     [error, setError] = useState(null),
     [step, setStep] = useState(mode)
@@ -63,13 +75,22 @@ export function AuthPage({ mode = 'login' }) {
         : step === 'forgot'
           ? t('resetPassword')
           : t('newPassword')
+  function acceptSession(session, loginId) {
+    const user = session.user ?? {
+      name: loginId.split('@')[0],
+      email: loginId,
+      role: 'Owner',
+    }
+    set(user, session.token)
+    navigate(
+      user.role === 'Super Admin' ? '/admin/dashboard' : '/app/dashboard',
+    )
+  }
+
   async function submit(data) {
     setError(null)
     try {
-      if (
-        (step === 'register' || step === 'forgot' || step === 'reset') &&
-        live
-      )
+      if ((step === 'forgot' || step === 'reset') && live)
         throw new Error('Bu amal uchun foydalanuvchi API hali ulanmagan.')
       if (step === 'forgot') {
         reset()
@@ -81,14 +102,25 @@ export function AuthPage({ mode = 'login' }) {
         return
       }
       if (live) {
+        if (step === 'register') {
+          const { name, surname, email, phone, password } = data
+          setPending(
+            await authService.startTelegram({
+              name,
+              surname,
+              email,
+              phone,
+              password,
+            }),
+          )
+          return
+        }
         const session = await authService.login({
-          email: data.email,
+          identifier: data.email,
           password: data.password,
         })
-        set(
-          { name: data.email.split('@')[0], email: data.email, role: 'Owner' },
-          session.token,
-        )
+        acceptSession(session, data.email)
+        return
       } else
         set({
           name:
@@ -134,122 +166,132 @@ export function AuthPage({ mode = 'login' }) {
           </Link>
           <Language />
         </div>
-        <form className="auth-form" onSubmit={handleSubmit(submit)} noValidate>
-          <h1>{title}</h1>
-          {!live && (
-            <p className="notice">
-              Demo rejim. Haqiqiy parolingizni kiritmang.
-            </p>
-          )}
-          {error && <ErrorBox error={error} />}
-          {step === 'register' && (
-            <div className="form-grid">
-              <Field
-                label="Ism"
-                error={errors.name?.message}
-                {...register('name')}
-              />
-              <Field
-                label="Familiya"
-                error={errors.surname?.message}
-                {...register('surname')}
-              />
-            </div>
-          )}
-          {step !== 'reset' && (
-            <Field
-              label="Email"
-              type="email"
-              autoComplete="email"
-              placeholder="siz@example.com"
-              error={errors.email?.message}
-              {...register('email')}
-            />
-          )}
-          {step === 'register' && (
-            <Field
-              label="Telefon"
-              type="tel"
-              placeholder="+998 90 123 45 67"
-              error={errors.phone?.message}
-              {...register('phone')}
-            />
-          )}
-          {step !== 'forgot' && (
-            <Field label="Parol" error={errors.password?.message}>
-              <span className="password-field">
-                <input
-                  autoComplete={
-                    step === 'login' ? 'current-password' : 'new-password'
-                  }
-                  type={show ? 'text' : 'password'}
-                  {...register('password')}
+        {pending ? (
+          <TelegramVerification
+            pending={pending}
+            onVerified={acceptSession}
+            onBack={() => setPending(null)}
+          />
+        ) : (
+          <form
+            className="auth-form"
+            onSubmit={handleSubmit(submit)}
+            noValidate
+          >
+            <h1>{title}</h1>
+            {!live && (
+              <p className="notice">Sinov uchun alohida parol ishlating.</p>
+            )}
+            {error && <ErrorBox error={error} />}
+            {step === 'register' && (
+              <div className="form-grid">
+                <Field
+                  label="Ism"
+                  error={errors.name?.message}
+                  {...register('name')}
                 />
-                <IconButton
-                  label={show ? 'Parolni yashirish' : 'Parolni ko‘rsatish'}
-                  icon={show ? EyeOff : Eye}
-                  onClick={() => setShow(!show)}
+                <Field
+                  label="Familiya"
+                  error={errors.surname?.message}
+                  {...register('surname')}
                 />
-              </span>
-            </Field>
-          )}
-          {['register', 'reset'].includes(step) && (
-            <Field
-              label="Parolni tasdiqlang"
-              type={show ? 'text' : 'password'}
-              autoComplete="new-password"
-              error={errors.confirm?.message}
-              {...register('confirm')}
-            />
-          )}
-          {step === 'login' && (
-            <div className="auth-options">
-              <label>
-                <input
-                  type="checkbox"
-                  {...register('remember')}
-                  disabled
-                  title="Doimiy sessiya backendga bog‘liq"
-                />{' '}
-                {t('remember')}
-              </label>
-              <Link to="/forgot-password">{t('forgotPassword')}</Link>
-            </div>
-          )}
-          {step === 'register' && (
-            <>
-              <label className="check">
-                <input type="checkbox" {...register('agree')} />{' '}
-                <Link to="/terms" target="_blank">
-                  Foydalanish shartlariga roziman
-                </Link>
-              </label>
-              {errors.agree && (
-                <small className="form-error" role="alert">
-                  {errors.agree.message}
-                </small>
-              )}
-            </>
-          )}
-          {step === 'reset' && !live && (
-            <p className="notice">
-              Email yuborilmadi. Bu tiklash formasining demo ko‘rinishi.
-            </p>
-          )}
-          <Button kind="primary" disabled={isSubmitting} type="submit">
-            {isSubmitting ? t('loading') : title}
-            <ArrowRight size={16} />
-          </Button>
-          {step === 'login' ? (
-            <p>
-              Hisobingiz yo‘qmi? <Link to="/register">{t('register')}</Link>
-            </p>
-          ) : (
-            <p>
-              <Link to="/login">{t('login')} sahifasiga qaytish</Link>
-            </p>
-          )}
-        </form>
+              </div>
+            )}
+            {step !== 'reset' && (
+              <Field
+                label={
+                  live && step === 'login' ? 'Email yoki telefon' : 'Email'
+                }
+                type={live && step === 'login' ? 'text' : 'email'}
+                autoComplete={step === 'login' ? 'username' : 'email'}
+                placeholder="siz@example.com"
+                error={errors.email?.message}
+                {...register('email')}
+              />
+            )}
+            {step === 'register' && (
+              <Field
+                label="Telefon"
+                type="tel"
+                placeholder="+998 90 123 45 67"
+                error={errors.phone?.message}
+                {...register('phone')}
+              />
+            )}
+            {step !== 'forgot' && (
+              <Field label="Parol" error={errors.password?.message}>
+                <span className="password-field">
+                  <input
+                    autoComplete={
+                      step === 'login' ? 'current-password' : 'new-password'
+                    }
+                    type={show ? 'text' : 'password'}
+                    {...register('password')}
+                  />
+                  <IconButton
+                    label={show ? 'Parolni yashirish' : 'Parolni ko‘rsatish'}
+                    icon={show ? EyeOff : Eye}
+                    onClick={() => setShow(!show)}
+                  />
+                </span>
+              </Field>
+            )}
+            {['register', 'reset'].includes(step) && (
+              <Field
+                label="Parolni tasdiqlang"
+                type={show ? 'text' : 'password'}
+                autoComplete="new-password"
+                error={errors.confirm?.message}
+                {...register('confirm')}
+              />
+            )}
+            {step === 'login' && (
+              <div className="auth-options">
+                <label>
+                  <input
+                    type="checkbox"
+                    {...register('remember')}
+                    disabled
+                    title="Doimiy sessiya backendga bog‘liq"
+                  />{' '}
+                  {t('remember')}
+                </label>
+                <Link to="/forgot-password">{t('forgotPassword')}</Link>
+              </div>
+            )}
+            {step === 'register' && (
+              <>
+                <label className="check">
+                  <input type="checkbox" {...register('agree')} />{' '}
+                  <Link to="/terms" target="_blank">
+                    Foydalanish shartlariga roziman
+                  </Link>
+                </label>
+                {errors.agree && (
+                  <small className="form-error" role="alert">
+                    {errors.agree.message}
+                  </small>
+                )}
+              </>
+            )}
+            {step === 'reset' && !live && (
+              <p className="notice">Email yuborilmadi.</p>
+            )}
+            <Button kind="primary" disabled={isSubmitting} type="submit">
+              {isSubmitting ? t('loading') : title}
+              <ArrowRight size={16} />
+            </Button>
+            {step === 'login' ? (
+              <p>
+                Hisobingiz yo‘qmi? <Link to="/register">{t('register')}</Link>
+              </p>
+            ) : (
+              <p>
+                <Link to="/login">{t('login')} sahifasiga qaytish</Link>
+              </p>
+            )}
+          </form>
+        )}
       </main>
     </div>
   )

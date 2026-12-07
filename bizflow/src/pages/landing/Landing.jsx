@@ -100,7 +100,7 @@ export function Landing() {
               {t('startFree')} <ArrowRight size={17} />
             </Link>
             <Button icon={Play} onClick={demo}>
-              {t('watchDemo')}
+              {live ? t('login') : 'Namuna kabineti'}
             </Button>
           </div>
           <div className="hero-preview" inert>
@@ -111,7 +111,7 @@ export function Landing() {
                 <i />
               </span>
               <Logo />
-              <Badge tone="purple">Demo</Badge>
+              <Badge tone="purple">Namuna</Badge>
             </div>
             <div className="preview-body">
               <aside>
@@ -223,7 +223,7 @@ export function Landing() {
         </section>
         <section className="landing-section" id="pricing">
           <h2>{t('landingPlans')}</h2>
-          <p>Demo narxlar · To‘lov tizimi ulanmagan</p>
+          <p>To‘lov tizimi ulanmagan</p>
           <PlanCards
             action={() => (
               <Link className="button secondary" to="/register">
@@ -236,7 +236,7 @@ export function Landing() {
           <h2>{t('landingFaq')}</h2>
           {[
             [
-              'Demo rejimida nimalarni sinash mumkin?',
+              'Namuna kabinetida nimalarni ko‘rish mumkin?',
               'Buyurtmalar, mahsulotlar, mijozlar va boshqa interfeyslarni namunaviy ma’lumotlar bilan ko‘ring.',
             ],
             [

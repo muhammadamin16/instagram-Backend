@@ -11,7 +11,7 @@ npm run dev
 npm run build
 ```
 
-Bosh sahifada **Demo ko‘rish** tugmasi orqali namunaviy kabinetni oching. Demo ma’lumotlar har bir demo biznes uchun ushbu brauzerda saqlanadi. Haqiqiy tokenlar va API kalitlar Zustand persist yoki localStorage’ga yozilmaydi. Auth sessiyasi xotirada, shuning uchun to‘liq sahifa yangilansa qayta kirish kerak. Mahalliy demo rejimda bosh sahifadagi **Super Admin → Demo panelni ochish** orqali admin kabinetiga kiring. Biznes kabinetining profil menyusida ham shu havola bor. Vercel demo buildida uni ko‘rsatish uchun `VITE_ENABLE_DEMO_ADMIN=true` qo‘ying va frontendni qayta build qiling. Jonli API rejimida demo admin yopiq.
+Bosh sahifada **Namuna kabineti** tugmasi orqali namunaviy kabinetni oching. Demo ma’lumotlar har bir demo biznes uchun ushbu brauzerda saqlanadi. Haqiqiy tokenlar va API kalitlar Zustand persist yoki localStorage’ga yozilmaydi. Auth sessiyasi xotirada, shuning uchun to‘liq sahifa yangilansa qayta kirish kerak. Mahalliy demo rejimda bosh sahifadagi **Super Admin → Demo panelni ochish** orqali admin kabinetiga kiring. Biznes kabinetining profil menyusida ham shu havola bor. Vercel demo buildida uni ko‘rsatish uchun `VITE_ENABLE_DEMO_ADMIN=true` qo‘ying va frontendni qayta build qiling. Jonli API rejimida demo admin yopiq.
 
 ## Frontend papkalari
 
@@ -57,3 +57,5 @@ Jonli Meta/Claude va to‘lov servislari frontendan bevosita chaqirilmaydi. Bu r
 ## Vercel
 
 Vercel’dagi **Root Directory** qiymatini repo ildizida qoldiring. Repo ildizidagi `vercel.json` Vite buildni `bizflow/` ichida bajaradi, `bizflow/dist` ni e’lon qiladi va dashboard kabi React Router sahifalari uchun fallback qo‘shadi. Frontend demo rejimi uchun environment variable kerak emas. Jonli rejim uchun `VITE_API_BASE_URL` ni alohida backend URL’iga sozlang. Express backend alohida servisda ishlaydi.
+
+Backend Telegram tasdiqlash uchun sozlanganida ro‘yxatdan o‘tish formasidan Telegram botga o‘ting va bot bergan kodni saytda kiriting. Tasdiqlangan admin akkaunti telefon yoki email bilan kirganda `/admin/dashboard` sahifasiga o‘tadi. [Backend sozlamalari](../docs/deployment.md#telegram-orqali-akkaunt-tasdiqlash)

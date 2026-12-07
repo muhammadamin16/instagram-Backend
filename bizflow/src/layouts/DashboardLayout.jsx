@@ -123,42 +123,55 @@ export default function DashboardLayout() {
             onClick={() => setCollapsed((value) => !value)}
           />
         </div>
-        <div className="workspace-selector">
-          <button
-            onClick={() => setMenu(menu === 'business' ? null : 'business')}
-            aria-expanded={menu === 'business'}
-            className="workspace-button"
-          >
-            <span className="workspace-logo">
-              {business.logo ? (
-                <img src={business.logo} alt="" />
-              ) : (
-                business.name[0]
-              )}
-            </span>
-            <span>
-              <strong>{business.name}</strong>
-              <small>{business.plan ?? 'Pro tarif'}</small>
-            </span>
-            <ChevronsUpDown size={15} />
-          </button>
-          {menu === 'business' && (
-            <div className="dropdown">
-              {businesses.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => {
-                    select(item.id)
-                    setMenu(null)
-                  }}
-                >
-                  {item.name} {item.id === active ? '✓' : ''}
-                </button>
-              ))}
-              <Link to="/onboarding">+ Biznes yaratish</Link>
-            </div>
-          )}
-        </div>
+        {live ? (
+          <div className="workspace-selector">
+            <Link className="workspace-button" to="/app/integrations">
+              <span className="workspace-logo">B</span>
+              <span>
+                <strong>BizFlow</strong>
+                <small>Kanallarni boshqarish</small>
+              </span>
+              <ChevronRight size={15} />
+            </Link>
+          </div>
+        ) : (
+          <div className="workspace-selector">
+            <button
+              onClick={() => setMenu(menu === 'business' ? null : 'business')}
+              aria-expanded={menu === 'business'}
+              className="workspace-button"
+            >
+              <span className="workspace-logo">
+                {business.logo ? (
+                  <img src={business.logo} alt="" />
+                ) : (
+                  business.name[0]
+                )}
+              </span>
+              <span>
+                <strong>{business.name}</strong>
+                <small>{business.plan ?? 'Pro tarif'}</small>
+              </span>
+              <ChevronsUpDown size={15} />
+            </button>
+            {menu === 'business' && (
+              <div className="dropdown">
+                {businesses.map((item) => (
+                  <button
+                    key={item.id}
+                    onClick={() => {
+                      select(item.id)
+                      setMenu(null)
+                    }}
+                  >
+                    {item.name} {item.id === active ? '✓' : ''}
+                  </button>
+                ))}
+                <Link to="/onboarding">+ Biznes yaratish</Link>
+              </div>
+            )}
+          </div>
+        )}
         <nav aria-label="Asosiy menyu">
           {navigation.map(([group, items]) => (
             <div className="nav-group" key={group}>
@@ -246,6 +259,9 @@ export default function DashboardLayout() {
               </button>
               {menu === 'profile' && (
                 <div className="dropdown">
+                  {live && user?.role === 'Super Admin' && (
+                    <Link to="/admin/dashboard">Super Admin</Link>
+                  )}
                   {demoAdminEnabled && (
                     <Link to="/demo-admin">Super Admin</Link>
                   )}
@@ -262,11 +278,6 @@ export default function DashboardLayout() {
             </div>
           </div>
         </header>
-        {!live && (
-          <div className="mobile-demo">
-            <Badge tone="purple">{t('demo')}</Badge>
-          </div>
-        )}
         <main id="main-content" className="app-content">
           <Outlet />
         </main>

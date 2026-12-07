@@ -1,3 +1,4 @@
+import { LiveDashboard } from './LiveDashboard'
 import { DashboardCharts } from './DashboardCharts'
 import { ActivityOverview } from './ActivityOverview'
 import { useState } from 'react'
@@ -249,22 +250,7 @@ export default function Dashboard({ analytics = false, preview = false }) {
       )}
     </>
   )
-  if (live && !preview)
-    return (
-      <>
-        <Heading
-          title={t(analytics ? 'analytics' : 'dashboard')}
-          description="Instagram faoliyati avtomatizatsiya sahifasida ko‘rsatiladi."
-          actions={
-            <Link className="button primary" to="/app/automations">
-              <Activity size={16} />
-              Instagram statistikasi
-            </Link>
-          }
-        />
-        <Empty text="Savdo va CRM statistikasi uchun biznes API hali mavjud emas." />
-      </>
-    )
+  if (live && !preview) return <LiveDashboard analytics={analytics} />
   return (
     <div className={'dashboard ' + (preview ? 'dashboard-preview' : '')}>
       {!preview && (
@@ -281,7 +267,6 @@ export default function Dashboard({ analytics = false, preview = false }) {
           }
           actions={
             <>
-              {!live && <Badge tone="purple">{t('demo')}</Badge>}
               {datePicker}
               {analytics ? (
                 <Button icon={ArrowDownToLine} onClick={exportReport}>
@@ -319,7 +304,7 @@ export default function Dashboard({ analytics = false, preview = false }) {
         <>
           <div className="metric-grid">
             {[
-              ['Demo savdo daromadi', observedRevenue],
+              ['Savdo daromadi', observedRevenue],
               ['Tannarx', cost],
               ['Yalpi foyda', observedRevenue - cost],
               ['Yetkazishdan keyingi foyda', observedRevenue - cost - shipping],
@@ -335,7 +320,7 @@ export default function Dashboard({ analytics = false, preview = false }) {
           <div className="split-grid">
             <Card
               title="Buyurtmalar va mijozlar"
-              subtitle="Tanlangan davr bo‘yicha demo operatsiyalar"
+              subtitle="Tanlangan davr bo‘yicha savdo operatsiyalari"
             >
               <div className="area-chart">
                 <ResponsiveContainer
@@ -382,7 +367,7 @@ export default function Dashboard({ analytics = false, preview = false }) {
             <Card title="AI va operator javoblari">
               <ul className="item-list">
                 <li>
-                  <span>Demo operator javoblari</span>
+                  <span>Operator javoblari</span>
                   <strong>{operatorReplies}</strong>
                 </li>
                 <li>

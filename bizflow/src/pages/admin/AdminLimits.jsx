@@ -17,7 +17,7 @@ export function AdminLimits() {
     <>
       <Heading
         title="AI limitlari"
-        description="Ushbu qoralama faqat demo ish maydoniga tegishli."
+        description="Ushbu qoralama brauzerda saqlanadi."
       />
       <Card title="AI limiti qoralamasi">
         <form onSubmit={save}>

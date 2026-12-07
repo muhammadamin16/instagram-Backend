@@ -37,3 +37,15 @@ JSON so‘rovlarida `Content-Type: application/json` ishlating. Admin so‘rovla
 **Mahsulot maydonlari** `name` 1–120, `description` 0–400 belgi, `price` noldan kichik bo‘lmagan summa, `currency` uchta katta harf, ixtiyoriy `active` (standart `true`). Narx ko‘rsatilgan valyutaning asosiy birligida.
 
 **Sahifalash** `limit=30&offset=0`, maksimal `limit=100`. **Xatolar** `{"error":"kod"}`. Validatsiyada 400 va `fields`, autentifikatsiyada 401, topilmagan yoki boshqa egaga tegishli resursda 404, yetkazish/ulash konflikti uchun 409, limit uchun 429. `sending` yoki `uncertain` holatidagi xabar bo‘yicha avval Meta Inbox’ni tekshiring. Bir amal uchun bir xil idempotency kalitidan foydalaning.
+
+## Telefon orqali tasdiqlash va platforma boshqaruvi
+
+| Metod | Endpoint | So‘rov va natija |
+| --- | --- | --- |
+| POST | `/api/auth/register/telegram` | `name, surname, email, phone, password`; `challenge, url, expiresAt` qaytaradi. |
+| POST | `/webhooks/telegram` | Telegram private chat update. `X-Telegram-Bot-Api-Secret-Token` tekshiriladi. |
+| POST | `/api/auth/register/telegram/verify` | `challenge, code` orqali JWT va akkaunt profilini qaytaradi. Kod 8 xonali, challenge 10 daqiqa va bir martalik. |
+| POST | `/api/auth/login` | `identifier, password` orqali email yoki tasdiqlangan telefon bilan kirish. Eski `email, password` formatini ham qabul qiladi. |
+| GET | `/api/platform/overview` | Super Admin uchun akkaunt sonlari va Telegram konfiguratsiyasi holati. |
+| GET | `/api/platform/users` | Super Admin uchun foydalanuvchilar ro‘yxati. `limit, offset` mavjud. |
+| GET/PUT/DELETE | `/api/integrations/whatsapp` | Joriy foydalanuvchining WhatsApp ulanishi. PUT uchun `phoneNumberId, accessToken` kerak. Javobda token bo‘lmaydi. |

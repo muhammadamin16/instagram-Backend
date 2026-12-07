@@ -159,7 +159,7 @@ export function InboxPage() {
               image: attachment,
               direction: 'outbound',
               operator: true,
-              status: 'Demo',
+              status: 'Namuna',
               date: new Date().toISOString(),
             },
           ],

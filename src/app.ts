@@ -1,5 +1,4 @@
-import { randomUUID, randomBytes, scrypt as derive } from 'node:crypto';
-import { promisify } from 'node:util';
+import { randomUUID, randomBytes } from 'node:crypto';
 import express, { type Request, type Response } from 'express';
 import { rateLimit } from 'express-rate-limit';
 import jwt from 'jsonwebtoken';
@@ -10,10 +9,9 @@ import { table, duplicate } from './db.js';
 import { type Providers } from './providers.js';
 import { day, defaults, ruleDefaults, enqueue, logError, normalize, permitted, refreshAccount, sendOnce, validSignature } from './worker.js';
 
-const scrypt = promisify(derive);
-class HttpError extends Error {
-  constructor(public status: number, public code: string) { super(code); }
-}
+import { whatsappRoutes } from './whatsapp.js';
+import { accountProfile, hash, HttpError, normalizePhone, sessionFor, telegramConfigured, telegramRoutes } from './telegram-auth.js';
+
 const missing = () => new HttpError(404, 'not_found');
 const auth = z.object({ email: z.email().max(254).transform(value => value.toLowerCase()), password: z.string().min(12).max(128) }).strict();
 const settings = z.object({
@@ -30,11 +28,7 @@ const product = z.object({
 const page = z.object({ limit: z.coerce.number().int().min(1).max(100).default(30), offset: z.coerce.number().int().min(0).max(10000).default(0) });
 const id = z.string().min(1).max(250);
 
-async function hash(password: string, salt: string) {
-  return (await scrypt(password, salt, 64) as Buffer).toString('hex');
-}
-
-export function createApp(db: Db, config: Config, api: Providers, ready = () => true) {
+export function createApp(db: Db, config: Config, api: Providers, ready = () => true, request: typeof fetch = fetch) {
   const app = express();
   app.disable('x-powered-by');
   app.set('query parser', 'simple');
@@ -79,6 +73,7 @@ export function createApp(db: Db, config: Config, api: Providers, ready = () => 
   });
   app.use(express.json({ limit: '32kb' }));
   const loginLimit = rateLimit({ windowMs: 15 * 60000, limit: 30, standardHeaders: 'draft-8', legacyHeaders: false });
+  telegramRoutes(app, db, config, loginLimit, request);
   app.post('/api/auth/register', loginLimit, async (req, res) => {
     if (!equal(req.get('X-Bootstrap-Key') ?? '', config.BOOTSTRAP_KEY)) throw new HttpError(403, 'registration_requires_operator');
     const { email, password } = auth.parse(req.body);
@@ -89,12 +84,15 @@ export function createApp(db: Db, config: Config, api: Providers, ready = () => 
     res.status(201).json({ id: _id, email });
   });
   app.post('/api/auth/login', loginLimit, async (req, res) => {
-    const { email, password } = auth.parse(req.body);
-    const user = await table(db, 'users').findOne({ email });
+    const { identifier, password } = z.union([
+      z.object({ identifier: z.string().trim().min(1).max(254), password: z.string().min(12).max(128) }).strict(),
+      auth.transform(({ email, password }) => ({ identifier: email, password }))
+    ]).parse(req.body);
+    const phone = /^\+?[\d ()-]+$/.test(identifier) ? normalizePhone(identifier) : null;
+    const user = await table(db, 'users').findOne(phone ? { phone, phoneVerifiedAt: { $exists: true } } : { email: identifier.toLowerCase() });
     const passwordHash = await hash(password, user?.salt ?? '00000000000000000000000000000000');
     if (!user || !equal(user.passwordHash, passwordHash)) throw new HttpError(401, 'invalid_credentials');
-    const token = jwt.sign({ purpose: 'admin' }, config.JWT_SECRET, { algorithm: 'HS256', subject: user._id, expiresIn: '1h', issuer: 'bizfly' });
-    res.json({ token, expiresIn: 3600 });
+    res.json(sessionFor(user, config));
   });
   app.get('/oauth/instagram/callback', loginLimit, async (req, res) => {
     const { state, code } = z.object({ state: z.string().max(2048), code: z.string().min(1).max(2048) }).parse(req.query);
@@ -134,6 +132,27 @@ export function createApp(db: Db, config: Config, api: Providers, ready = () => 
   });
   admin.use(rateLimit({ windowMs: 60000, limit: 180, keyGenerator: (_req, res) => res.locals.owner,
     standardHeaders: 'draft-8', legacyHeaders: false }));
+  whatsappRoutes(admin, db, config, request);
+  admin.use('/platform', async (_req, res, next) => {
+    const user = await table(db, 'users').findOne({ _id: res.locals.owner });
+    if (!user || accountProfile(user, config).role !== 'Super Admin') throw new HttpError(403, 'admin_required');
+    next();
+  });
+  admin.get('/platform/users', async (req, res) => {
+    const { limit, offset } = page.parse(req.query);
+    const users = await table(db, 'users').find({}, { projection: {
+      email: 1, name: 1, phone: 1, phoneVerifiedAt: 1, telegramUserId: 1
+    } }).sort({ _id: 1 }).skip(offset).limit(limit).toArray();
+    res.json(users.map(user => accountProfile(user, config)));
+  });
+  admin.get('/platform/overview', async (_req, res) => {
+    const [users, verifiedUsers, instagramAccounts] = await Promise.all([
+      table(db, 'users').countDocuments(),
+      table(db, 'users').countDocuments({ phoneVerifiedAt: { $exists: true } }),
+      table(db, 'instagram_accounts').countDocuments({ connected: true, owner: res.locals.owner })
+    ]);
+    res.json({ users, verifiedUsers, instagramAccounts, telegramVerification: telegramConfigured(config) });
+  });
   admin.post('/instagram/oauth', async (_req, res) => {
     const owner = String(res.locals.owner);
     const nonce = randomUUID();

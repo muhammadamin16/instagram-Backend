@@ -19,6 +19,10 @@ export function loadConfig(env = process.env) {
     CLAUDE_MODEL: z.string().min(1).default('claude-haiku-4-5-20251001'),
     CLAUDE_INPUT_MICROUSD_PER_TOKEN: z.coerce.number().positive().default(1),
     CLAUDE_OUTPUT_MICROUSD_PER_TOKEN: z.coerce.number().positive().default(5),
+    TELEGRAM_BOT_TOKEN: z.string().regex(/^\d+:[A-Za-z0-9_-]+$/).optional(),
+    TELEGRAM_BOT_USERNAME: z.string().regex(/^[A-Za-z][A-Za-z0-9_]{4,31}$/).optional(),
+    TELEGRAM_WEBHOOK_SECRET: z.string().regex(/^[A-Za-z0-9_-]{16,256}$/).optional(),
+    SUPER_ADMIN_PHONE: z.string().regex(/^\+[1-9]\d{9,14}$/).optional(),
     ADMIN_ORIGIN: z.url().optional()
   }).parse(env);
 }

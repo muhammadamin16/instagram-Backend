@@ -82,7 +82,7 @@ export function Automations() {
   async function save(values) {
     if (live) await automationService.save(id, values)
     else saveDraft(values)
-    toast(live ? 'Qoidalar saqlandi' : 'Demo qoidalari saqlandi')
+    toast(live ? 'Qoidalar saqlandi' : 'Qoidalar brauzerda saqlandi')
   }
   return (
     <>
@@ -103,7 +103,7 @@ export function Automations() {
       )}
       <p className="notice">
         {!id
-          ? 'Instagram ulanmagan. Demo qoidalari Instagram’da ishga tushmaydi.'
+          ? 'Instagram ulanmagan. Akkaunt ulangandan keyin avtomatik javoblar ishlaydi.'
           : `@${accounts.account.username} ulangan. AI javoblari AI bilimlar bazasidagi sozlamalarga amal qiladi.`}
       </p>
       {id && (
