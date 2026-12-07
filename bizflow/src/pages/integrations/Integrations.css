@@ -1,0 +1,19 @@
+.integration-account {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 9px 0;
+  font-size: 12px;
+}
+.integration-account span {
+  min-width: 0;
+}
+.integration-account small {
+  display: block;
+  color: var(--muted);
+}
+.integration-account > div {
+  display: flex;
+  gap: 4px;
+}

@@ -1,0 +1,132 @@
+@import 'tailwindcss';
+
+:root {
+  font-family:
+    'Inter',
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  color: #17152b;
+  background: #f8f9fd;
+  --bg: #f8f9fd;
+  --paper: #fff;
+  --text: #17152b;
+  --muted: #6e6e83;
+  --line: #e9e8f0;
+  --accent: #6c3bff;
+  --accent-hover: #5727e8;
+  --soft: #f0ebff;
+  --hover: #f5f3fa;
+  --danger: #b72b35;
+  --shadow: 0 1px 2px #26204606;
+  --radius: 14px;
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  color: #f1edf8;
+  background: #141223;
+  --bg: #141223;
+  --paper: #1e1b31;
+  --text: #f1edf8;
+  --muted: #aaa3bd;
+  --line: #332d47;
+  --accent: #a78bfa;
+  --accent-hover: #b9a3ff;
+  --soft: #342754;
+  --hover: #29243c;
+  --danger: #ffa0a6;
+  --shadow: 0 1px 2px #0003;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+}
+button,
+a,
+input,
+textarea,
+select {
+  font: inherit;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover,
+button:hover {
+  transition:
+    background 0.16s,
+    color 0.16s,
+    border-color 0.16s;
+}
+button:not(:disabled) {
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3,
+strong,
+b {
+  font-weight: 650;
+}
+svg {
+  flex: none;
+  vertical-align: middle;
+}
+input:not([type='checkbox']):not([type='radio']):not([type='file']),
+textarea,
+select {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper);
+  padding: 9px 11px;
+  color: var(--text);
+  font-size: 13px;
+}
+input[type='checkbox'] {
+  accent-color: var(--accent);
+}
+textarea {
+  resize: vertical;
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+}
+.skip-link {
+  position: fixed;
+  left: 12px;
+  top: -100px;
+  background: var(--paper);
+  z-index: 100;
+  padding: 12px;
+}
+.skip-link:focus {
+  top: 12px;
+}

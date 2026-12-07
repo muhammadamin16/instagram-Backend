@@ -1,0 +1,118 @@
+.center-page {
+  padding: 28px 15px;
+  max-width: 620px;
+  margin: auto;
+  display: grid;
+  align-content: start;
+  gap: 14px;
+}
+.center-page h1 {
+  font-size: 28px;
+}
+.center-page .card {
+  padding: 20px;
+}
+.step-track {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.step-track i {
+  height: 4px;
+  border-radius: 4px;
+  background: var(--line);
+}
+.step-track i.active {
+  background: var(--accent);
+}
+.auth-shell {
+  display: grid;
+  min-height: 100dvh;
+  grid-template-columns: minmax(360px, 1fr) minmax(400px, 1fr);
+  background: var(--paper);
+}
+.auth-visual {
+  background:
+    radial-gradient(ellipse at 85% 82%, #845bfa 0%, transparent 55%),
+    linear-gradient(140deg, #1b1241, #4b26ae);
+  color: white;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 530px;
+}
+.auth-visual .brand,
+.auth-visual .brand span {
+  color: white;
+}
+.auth-visual h1 {
+  font-size: clamp(38px, 5vw, 74px);
+  font-weight: 780;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  margin: 16px 0;
+}
+.auth-visual p {
+  color: #eee4ff;
+  font-size: 15px;
+  max-width: 360px;
+}
+.auth-visual small {
+  color: #e0d2ff;
+}
+.auth-main {
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+}
+.auth-top {
+  display: flex;
+  justify-content: flex-end;
+}
+.auth-top > a {
+  display: none;
+}
+.auth-form {
+  width: min(390px, 100%);
+  margin: auto;
+  padding: 18px 0;
+}
+.auth-form h1 {
+  font-size: 30px;
+  letter-spacing: -0.04em;
+  margin-bottom: 13px;
+}
+.auth-form > p:last-child {
+  text-align: center;
+  font-size: 13px;
+  margin-top: 12px;
+}
+.auth-form a {
+  color: var(--accent);
+}
+.auth-form > button {
+  width: 100%;
+  margin-top: 10px;
+}
+.auth-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+.password-field {
+  position: relative;
+  display: block;
+}
+.password-field input {
+  padding-right: 45px !important;
+}
+.password-field button {
+  position: absolute;
+  right: 3px;
+  top: 1px;
+}

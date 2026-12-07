@@ -1,0 +1,28 @@
+export const adminPages = [
+  'dashboard',
+  'users',
+  'businesses',
+  'plans',
+  'subscriptions',
+  'payments',
+  'support',
+  'logs',
+  'limits',
+  'integrations',
+  'announcements',
+  'bot',
+]
+export const adminTitles = [
+  'Platforma statistikasi',
+  'Foydalanuvchilar',
+  'Bizneslar',
+  'Tariflar',
+  'Obunalar',
+  'To‘lovlar',
+  'Support tickets',
+  'Platforma loglari',
+  'AI limitlari',
+  'Integratsiya xatolari',
+  'Tizim bildirishnomalari',
+  'Bot',
+]

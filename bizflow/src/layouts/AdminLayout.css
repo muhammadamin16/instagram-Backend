@@ -1,0 +1,19 @@
+.admin-shell {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  min-height: 100vh;
+}
+.admin-shell aside {
+  background: var(--paper);
+  padding: 15px;
+  border-right: 1px solid var(--line);
+}
+.admin-shell h2 {
+  margin: 15px 8px;
+}
+.admin-shell main {
+  padding: 25px;
+  display: grid;
+  align-content: start;
+  gap: 18px;
+}

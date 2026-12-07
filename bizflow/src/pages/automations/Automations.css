@@ -1,0 +1,37 @@
+.workflow {
+  display: grid;
+  gap: 11px;
+  margin-bottom: 14px;
+}
+.workflow-step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--hover);
+  padding: 5px;
+  font-size: 12px;
+}
+.workflow-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 18px;
+  height: 11px;
+  border-left: 2px solid var(--accent);
+}
+.workflow-step strong {
+  flex: 1;
+  min-width: 0;
+}
+.workflow-step > svg {
+  color: var(--accent);
+}
+.workflow-step .icon-button {
+  width: 25px;
+}
+.workflow-step .icon-button svg {
+  width: 14px;
+}

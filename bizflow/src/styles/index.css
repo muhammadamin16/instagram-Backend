@@ -1,0 +1,13 @@
+@import './base.css';
+@import '../components/ui/ui.css';
+@import '../layouts/DashboardLayout.css';
+@import '../pages/dashboard/Dashboard.css';
+@import '../pages/products/Products.css';
+@import '../pages/inbox/Inbox.css';
+@import '../pages/integrations/Integrations.css';
+@import '../pages/automations/Automations.css';
+@import './management.css';
+@import '../layouts/AdminLayout.css';
+@import '../pages/auth/Auth.css';
+@import '../pages/landing/Landing.css';
+@import './responsive.css';

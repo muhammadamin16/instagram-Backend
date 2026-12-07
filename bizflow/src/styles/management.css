@@ -1,0 +1,49 @@
+.ai-layout,
+.settings-layout {
+  display: grid;
+  grid-template-columns: minmax(190px, 1fr) minmax(0, 2.5fr);
+  gap: 15px;
+}
+.assistant-intro {
+  text-align: center;
+  padding: 20px 0 15px;
+}
+.assistant-intro h2 {
+  margin-top: 8px;
+}
+.assistant-intro p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.prompt-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 12px;
+}
+.text-button {
+  background: none;
+  color: var(--accent);
+  border: 0;
+  text-align: left;
+}
+.settings-nav,
+.admin-shell aside nav {
+  display: grid;
+  gap: 4px;
+}
+.settings-nav button,
+.admin-shell aside a {
+  padding: 7px 8px;
+  font-size: 13px;
+  text-align: left;
+  border-radius: 7px;
+}
+.settings-nav button.active,
+.settings-nav button:hover,
+.admin-shell aside a.active {
+  background: var(--soft);
+  color: var(--accent);
+}

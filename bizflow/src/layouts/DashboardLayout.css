@@ -1,0 +1,322 @@
+.app-shell {
+  display: grid;
+  grid-template-columns: 239px minmax(0, 1fr);
+  min-height: 100vh;
+}
+.app-shell.collapsed {
+  grid-template-columns: 75px minmax(0, 1fr);
+}
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border-right: 1px solid var(--line);
+  z-index: 12;
+  min-width: 0;
+}
+.side-brand {
+  height: 71px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 18px;
+  flex: none;
+}
+.workspace-selector {
+  margin: 7px 14px 15px;
+  position: relative;
+}
+.workspace-button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 33px minmax(0, 1fr) 15px;
+  align-items: center;
+  text-align: left;
+  gap: 9px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px;
+  background: var(--paper);
+}
+.workspace-button:hover,
+.icon-button:hover,
+.profile-button:hover,
+.search-button:hover {
+  background: var(--hover);
+}
+.workspace-logo {
+  width: 33px;
+  height: 33px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--soft);
+  color: var(--accent);
+  font-size: 16px;
+  border-radius: 8px;
+  font-weight: 800;
+}
+.workspace-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.workspace-button strong,
+.side-profile strong {
+  font-size: 12.5px;
+  font-weight: 700;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.workspace-button small,
+.side-profile small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+}
+.workspace-button > svg {
+  color: var(--muted);
+}
+.sidebar nav {
+  padding: 0 12px 12px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  flex: 1;
+}
+.nav-group {
+  display: grid;
+  gap: 3px;
+  margin-bottom: 15px;
+}
+.nav-label {
+  padding: 4px 10px 6px;
+  font-size: 10px;
+  text-transform: uppercase;
+  font-weight: 750;
+  letter-spacing: 0.085em;
+  color: var(--muted);
+}
+.nav-group a {
+  height: 36px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 0 10px;
+  border-radius: 8px;
+  color: var(--muted);
+  font-weight: 550;
+  font-size: 12.6px;
+  white-space: nowrap;
+}
+.nav-group a:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+.nav-group a.active {
+  background: var(--soft);
+  color: var(--accent);
+  font-weight: 720;
+}
+.nav-group a b {
+  margin-left: auto;
+  min-width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  background: var(--soft);
+  color: var(--accent);
+  border-radius: 5px;
+  font-size: 10px;
+}
+.side-profile {
+  padding: 13px 12px;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) 30px;
+  gap: 8px;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  flex: none;
+}
+.collapsed .sidebar .nav-group a span,
+.collapsed .sidebar .nav-label,
+.collapsed .sidebar .nav-group b,
+.collapsed .workspace-button > span:nth-child(2),
+.collapsed .workspace-button > svg,
+.collapsed .side-profile div {
+  display: none;
+}
+.collapsed .side-brand {
+  padding: 0 9px;
+}
+.collapsed .side-brand .icon-button {
+  width: 22px;
+}
+.collapsed .workspace-button {
+  display: flex;
+  justify-content: center;
+}
+.collapsed .workspace-selector {
+  margin-inline: 9px;
+}
+.collapsed .nav-group a {
+  justify-content: center;
+  padding: 0;
+}
+.collapsed .side-profile {
+  display: flex;
+  gap: 2px;
+  padding-inline: 6px;
+}
+.app-main {
+  min-width: 0;
+}
+.app-content {
+  padding: 28px 29px 52px;
+  max-width: 1640px;
+  margin: 0 auto;
+  display: grid;
+  align-content: start;
+  gap: 19px;
+}
+.topbar {
+  height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 27px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.topbar-left,
+.topbar-right,
+.breadcrumb,
+.profile-button {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+.topbar-right {
+  gap: 9px;
+}
+.breadcrumb {
+  white-space: nowrap;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.breadcrumb strong {
+  color: var(--text);
+}
+.mobile-menu,
+.mobile-demo,
+.drawer-cover,
+.landing-menu {
+  display: none;
+}
+.search-button {
+  height: 35px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 0 8px 0 10px;
+  min-width: 178px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  background: var(--bg);
+}
+.search-button kbd {
+  margin-left: auto;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 1px 4px;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.notification-button i {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  width: 7px;
+  height: 7px;
+  background: #7041f4;
+  border-radius: 50%;
+  border: 1px solid var(--paper);
+}
+.profile-menu {
+  position: relative;
+  border-left: 1px solid var(--line);
+  padding-left: 10px;
+  margin-left: 3px;
+}
+.profile-button {
+  border: 0;
+  background: none;
+  border-radius: 8px;
+  gap: 5px;
+  color: var(--muted);
+  padding: 2px;
+}
+.dropdown {
+  position: absolute;
+  top: calc(100% + 7px);
+  right: 0;
+  min-width: 162px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 10px;
+  padding: 5px;
+  box-shadow: 0 10px 25px #20143a17;
+  display: grid;
+  gap: 2px;
+  z-index: 15;
+}
+.dropdown button,
+.dropdown a {
+  border: 0;
+  background: none;
+  text-align: left;
+  padding: 8px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.dropdown button:hover,
+.dropdown a:hover {
+  background: var(--hover);
+}
+.search-results {
+  display: grid;
+  max-height: 52dvh;
+  overflow: auto;
+  margin-bottom: 10px;
+}
+.search-results a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px;
+  border-radius: 8px;
+}
+.search-results a svg:last-child {
+  margin-left: auto;
+}
+.search-results a:hover {
+  background: var(--hover);
+}

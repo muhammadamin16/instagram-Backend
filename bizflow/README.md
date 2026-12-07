@@ -11,7 +11,18 @@ npm run dev
 npm run build
 ```
 
-Bosh sahifada **Demo ko‘rish** tugmasi orqali namunaviy kabinetni oching. Demo ma’lumotlar har bir demo biznes uchun ushbu brauzerda saqlanadi. Haqiqiy tokenlar va API kalitlar Zustand persist yoki localStorage’ga yozilmaydi. Auth sessiyasi xotirada, shuning uchun to‘liq sahifa yangilansa qayta kirish kerak. Super Admin demo interfeysini mahalliy tekshirish uchun `VITE_ENABLE_DEMO_ADMIN=true` bilan ishga tushirib, `/demo-admin` ni oching.
+Bosh sahifada **Demo ko‘rish** tugmasi orqali namunaviy kabinetni oching. Demo ma’lumotlar har bir demo biznes uchun ushbu brauzerda saqlanadi. Haqiqiy tokenlar va API kalitlar Zustand persist yoki localStorage’ga yozilmaydi. Auth sessiyasi xotirada, shuning uchun to‘liq sahifa yangilansa qayta kirish kerak. Mahalliy demo rejimda bosh sahifadagi **Super Admin → Demo panelni ochish** orqali admin kabinetiga kiring. Biznes kabinetining profil menyusida ham shu havola bor. Vercel demo buildida uni ko‘rsatish uchun `VITE_ENABLE_DEMO_ADMIN=true` qo‘ying va frontendni qayta build qiling. Jonli API rejimida demo admin yopiq.
+
+## Frontend papkalari
+
+- `src/routes/` — URL xaritasi va sessiya tekshiruvi.
+- `src/layouts/` — biznes kabineti va Super Admin qobig‘i.
+- `src/pages/` — har bir bo‘lim o‘z papkasida. Masalan, `products/` katalog va formani, `dashboard/` esa dashboard, grafiklar va faollikni ajratadi.
+- `src/components/` — umumiy UI, formalar va buyurtma jadvallari.
+- `src/styles/` — bazaviy va moslashuvchan stillar; bo‘lim stillari tegishli JSX yonida alohida CSS fayllarda.
+- `src/store/`, `src/hooks/`, `src/services/` — holat, hook’lar va API adapterlar.
+
+Super Admin sahifasi `/admin/dashboard` da. Yangi bot uchun boshlang‘ich sahifa `src/pages/admin/bot/` papkasida, route esa `/admin/bot`. Kanal va buyruqlar bo‘yicha talablar kelgach shu modul kengaytiriladi. Instagram avtomatizatsiyasi biznes kabinetida davom etadi.
 
 ## BizFly AI backendga ulash
 
